@@ -54,7 +54,11 @@
   }
   .dl .btn:hover{ filter:brightness(1.05); }
   .dl .meta{ margin-top:10px; font-size:12px; color:var(--muted); }
-  .dl .note{ margin-top:14px; font-size:12.5px; line-height:1.6; color:var(--muted); }
+  .dl .note{ margin-top:14px; font-size:.91rem; line-height:1.6; color:#563709; background:#fff7e8; padding:12px; border-radius:10px; }
+  .verify {text-align:left; margin-top:14px; line-height:1.6; font-size:.9rem; }
+  .verify summary {cursor:pointer; font-weight:700; color:#1f5096; padding:5px 0; }
+  .verify code {display:block; margin:.5rem 0; overflow-wrap:anywhere; background:#eff5fd; padding:7px 9px; border-radius:5px;}
+  .verify ol {padding-left:1.3rem;}
 
   section{ padding:40px 0; }
   h2{ font-size:19px; font-weight:800; margin:0 0 16px; }
@@ -93,13 +97,24 @@
   </div>
 
   <div class="wrap">
-    <div class="dl">
-      <a class="btn" href="https://github.com/lgh5440/eum-photo/releases/download/v0.1.0/Setup.0.1.0.exe">
-        ⬇ 이음 포토 다운로드 (Windows)
-      </a>
-      <p class="meta">v0.1.0 · 약 85MB · Setup.0.1.0.exe</p>
-      <p class="note">⚠️ 코드 서명 전 알파 버전이라 실행 시 SmartScreen 경고가 뜰 수 있습니다. "추가 정보 → 실행"을 눌러주세요.</p>
-    </div>
+    <section class="dl" aria-labelledby="install-status">
+      <h2 id="install-status">Windows 설치 보류</h2>
+      <p class="note"><strong>v0.1.0은 코드 서명이 없는 시험판입니다.</strong> 이 설치 파일은 실행하지 마세요. Windows 보안 경고가 나오면 창을 닫고 실행을 중단하세요.</p>
+      <a class="btn" href="https://github.com/lgh5440/eum-photo/releases/tag/v0.1.0">공식 릴리스의 파일 정보 보기</a>
+      <p class="meta">GitHub lgh5440/eum-photo · v0.1.0 · Setup.0.1.0.exe · 89,472,982바이트</p>
+      <details class="verify">
+        <summary>이미 받은 파일 확인 방법</summary>
+        <ol>
+          <li>파일이 있는 폴더에서 PowerShell을 열고 아래 명령으로 SHA-256을 확인하세요.
+            <code>Get-FileHash -Algorithm SHA256 -LiteralPath './Setup.0.1.0.exe'</code>
+            <a href="https://api.github.com/repos/lgh5440/eum-photo/releases/tags/v0.1.0">GitHub가 게시한 자산 정보</a>의 SHA-256:
+            <code>866d57d27d3da1b13effe4d5cff213c0d77765d15725925716356250d026ce4f</code>
+          </li>
+          <li>값이 같아도 서명을 확인해야 합니다. Windows에서 파일을 우클릭해 ‘속성 → 디지털 서명 → 자세히’에서 유효 상태와 공식 릴리스가 안내한 게시자 이름을 대조하세요. v0.1.0에는 확인된 서명 게시자가 없습니다. PowerShell에서도 아래 명령으로 상태와 인증서의 게시자를 볼 수 있습니다. <code>Get-AuthenticodeSignature -LiteralPath './Setup.0.1.0.exe' | Select-Object Status, @{Name='Publisher';Expression={$_.SignerCertificate.Subject}}</code> 이 릴리스는 <code>NotSigned</code>입니다. 서명된 신규 릴리스라도 <code>Valid</code>와 예상 게시자가 모두 확인되지 않으면 실행하지 마세요.</li>
+          <li>값이 다르거나 서명이 없거나, 서명 상태 또는 게시자를 확인할 수 없거나, 보안 경고가 나오면 실행하지 마세요.</li>
+        </ol>
+      </details>
+    </section>
 
     <section>
       <h2>이런 분께 좋습니다</h2>
